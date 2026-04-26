@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+.offo.env
+node_modules/
+logs/

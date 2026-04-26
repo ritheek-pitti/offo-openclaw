@@ -1,0 +1,14 @@
+{
+  "name": "offo_missing_data",
+  "description": "List Offo SKUs missing required data such as images, categories, franchise, or purchase price.",
+  "endpoint": "$OFFO_PLATFORM_BASE_URL/openclaw/missing-data",
+  "method": "GET",
+  "headers": {
+    "authorization": "Bearer $OFFO_OPENCLAW_SERVICE_TOKEN"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "offo_action_figure_analysis",
+  "description": "Analyze OMS Guru last-30-day net sales and current inventory for action figures, returning 2x-sales reorder recommendations without creating a file.",
+  "endpoint": "$OFFO_PLATFORM_BASE_URL/openclaw/purchase-orders/action-figures/analyze",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer $OFFO_OPENCLAW_SERVICE_TOKEN",
+    "content-type": "application/json"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "warehouseId": {
+        "type": "integer",
+        "description": "Optional OMS Guru warehouse id. Defaults to the DEFAULT warehouse."
+      },
+      "salesDays": {
+        "type": "integer",
+        "description": "Net sales lookback window. Defaults to 30, max 45."
+      },
+      "daysOfCover": {
+        "type": "integer",
+        "description": "Target stock cover window for recommendations. Defaults to 60, which recommends about 2x the last 30 days of net sales."
+      },
+      "minRecommendedQty": {
+        "type": "integer",
+        "description": "Only include SKUs with at least this recommended order quantity. Defaults to 1."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Maximum recommended rows to return. Defaults to 30."
+      }
+    },
+    "additionalProperties": false
+  }
+}

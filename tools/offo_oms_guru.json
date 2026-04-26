@@ -1,0 +1,50 @@
+{
+  "name": "offo_oms_guru",
+  "description": "Call an OMS Guru operation through the Offo platform. Read-only operations are enabled by default; mutating operations require explicit platform configuration.",
+  "endpoint": "$OFFO_PLATFORM_BASE_URL/openclaw/oms-guru",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer $OFFO_OPENCLAW_SERVICE_TOKEN",
+    "content-type": "application/json"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "enum": [
+          "listInvoices",
+          "listOrders",
+          "listPackLogs",
+          "listOrderDetails",
+          "cancelOrder",
+          "listCreditNotes",
+          "listReturns",
+          "updateStock",
+          "listStock",
+          "listSkus",
+          "listWarehouses",
+          "rackWiseStock",
+          "createOrder",
+          "listPicklists",
+          "listPicklistDetails",
+          "listPutaways",
+          "listPutawayDetails",
+          "listGrns",
+          "listGrnDetails",
+          "listPurchaseOrders",
+          "listPurchaseOrderDetails",
+          "listChannels",
+          "listChannelListings"
+        ]
+      },
+      "params": {
+        "type": "object",
+        "description": "OMS Guru operation parameters exactly as named in the Swagger spec.",
+        "additionalProperties": true
+      }
+    },
+    "required": ["operation", "params"],
+    "additionalProperties": false
+  }
+}

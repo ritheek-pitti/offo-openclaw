@@ -1,0 +1,19 @@
+{
+  "name": "offo_po_run_generate",
+  "description": "Generate a final XLSX purchase order from a reviewed purchase-order recommendation run.",
+  "endpoint": "$OFFO_PLATFORM_BASE_URL/openclaw/purchase-orders/runs/generate",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer $OFFO_OPENCLAW_SERVICE_TOKEN",
+    "content-type": "application/json"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "runId": { "type": "string" },
+      "outputPath": { "type": "string" }
+    },
+    "required": ["runId"],
+    "additionalProperties": false
+  }
+}

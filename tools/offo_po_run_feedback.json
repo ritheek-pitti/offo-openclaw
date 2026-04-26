@@ -1,0 +1,21 @@
+{
+  "name": "offo_po_run_feedback",
+  "description": "Apply owner feedback to a persisted purchase-order recommendation run before final XLSX generation.",
+  "endpoint": "$OFFO_PLATFORM_BASE_URL/openclaw/purchase-orders/runs/feedback",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer $OFFO_OPENCLAW_SERVICE_TOKEN",
+    "content-type": "application/json"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "runId": { "type": "string" },
+      "action": { "type": "string", "enum": ["update", "remove", "add"] },
+      "skuCode": { "type": "string" },
+      "quantity": { "type": "integer", "description": "Required for update/add. Ignored for remove." }
+    },
+    "required": ["runId", "action", "skuCode"],
+    "additionalProperties": false
+  }
+}

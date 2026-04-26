@@ -1,0 +1,29 @@
+{
+  "name": "offo_query",
+  "description": "Run safe read-only SKU catalog questions against the Offo platform API.",
+  "endpoint": "$OFFO_PLATFORM_BASE_URL/openclaw/query",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer $OFFO_OPENCLAW_SERVICE_TOKEN",
+    "content-type": "application/json"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string",
+        "description": "The user's original question."
+      },
+      "intent": {
+        "type": "string",
+        "enum": ["search_skus", "count_skus", "categories_for_keyword"]
+      },
+      "keyword": {
+        "type": "string",
+        "description": "The catalog keyword or franchise to search for, for example One Piece."
+      }
+    },
+    "required": ["question", "intent", "keyword"],
+    "additionalProperties": false
+  }
+}

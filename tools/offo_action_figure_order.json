@@ -1,0 +1,40 @@
+{
+  "name": "offo_action_figure_order",
+  "description": "Generate an XLSX purchase order for action figures using OMS Guru sales and inventory analysis.",
+  "endpoint": "$OFFO_PLATFORM_BASE_URL/openclaw/purchase-orders/action-figures/generate",
+  "method": "POST",
+  "headers": {
+    "authorization": "Bearer $OFFO_OPENCLAW_SERVICE_TOKEN",
+    "content-type": "application/json"
+  },
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "warehouseId": {
+        "type": "integer",
+        "description": "Optional OMS Guru warehouse id. Defaults to the DEFAULT warehouse."
+      },
+      "salesDays": {
+        "type": "integer",
+        "description": "Net sales lookback window. Defaults to 30, max 45."
+      },
+      "daysOfCover": {
+        "type": "integer",
+        "description": "Target stock cover window for recommendations. Defaults to 60, which recommends about 2x the last 30 days of net sales."
+      },
+      "minRecommendedQty": {
+        "type": "integer",
+        "description": "Only include SKUs with at least this recommended order quantity. Defaults to 1."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Maximum rows to put in the generated order. Defaults to 30."
+      },
+      "outputPath": {
+        "type": "string",
+        "description": "Optional server-side XLSX output path. Defaults to generated/purchase-orders/action-figures-purchase-order-<timestamp>.xlsx."
+      }
+    },
+    "additionalProperties": false
+  }
+}
